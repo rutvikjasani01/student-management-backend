@@ -28,3 +28,17 @@ def get_all_students():
             'course': row[2]
         })
     return result
+
+#Get student by id
+@app.get('/students/{id}')  
+def get_student_by_id(id: int):
+    cursor = connection.cursor()
+    cursor.execute('SELECT * FROM students WHERE id = %s', (id,))
+    row = cursor.fetchone()
+    if row:
+        return {
+            'id': row[0],
+            'name': row[1],
+            'course': row[2]
+        }
+    
